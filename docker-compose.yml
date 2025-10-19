@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine # Imagem leve e estável do PostgreSQL
+    container_name: villa-jazz-db-container
+    restart: always
+    environment:
+      # Credenciais do Banco de Dados
+      POSTGRES_USER: villa_user
+      POSTGRES_PASSWORD: villa_password
+      POSTGRES_DB: villa_jazz_db # Nome do banco de dados (o mesmo que definimos!)
+    ports:
+      # Mapeia a porta do container (5432) para a sua máquina local (5432)
+      - "5432:5432"
+    volumes:
+      # Garante que os dados persistam mesmo se o contêiner for destruído
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
